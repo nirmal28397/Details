@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.EmployeeEntity.EmployeeEntity;
+import com.EmployeeEntity.EmployeeDTO;
 import com.EmployeeService.EmployeeService;
 
 @RestController
@@ -21,30 +21,30 @@ import com.EmployeeService.EmployeeService;
 
 public class EmployeeController {
 	@Autowired
-	EmployeeService es;
+	EmployeeService employeeService;
 	
-	@PostMapping(value="/post")
+	@PostMapping(value="/postDetails")
 	
-	public String post(@RequestBody List<EmployeeEntity>emp) {
+	public String addUser(@RequestBody List<EmployeeDTO>emp) {
 		System.out.println(emp);
-		return es.post(emp);
+		return employeeService.post(emp); 
 	}
-	@GetMapping(value="/getDetails")
-	public List<EmployeeEntity>get() {
-		return es.get();
+	@GetMapping(value="/getAllDetails")
+	public List<EmployeeDTO>getAllUser() { 
+		return employeeService.get();
 		
 	}
 	@PutMapping(value="/updatedetails/{a}")
-	public String update(@PathVariable int a, @RequestBody EmployeeEntity emp) {
-		return es.update(a,emp);
+	public String updateUser(@PathVariable int a, @RequestBody EmployeeDTO emp) { 
+		return employeeService.update(a,emp);
 	}
 	@GetMapping(value="/viewDetails") 
-	public EmployeeEntity view(@RequestParam int a) {
-		return es.view(a);
+	public EmployeeDTO viewUser(@RequestParam int a) {
+		return employeeService.view(a); 
 	}
 	@DeleteMapping(value="/deleteDetails/{a}") 
-	public String delete(@PathVariable int a) {
-		return es.delete(a);
+	public String deleteUser(@PathVariable int a) {
+		return employeeService.delete(a); 
 	}
 	
 	

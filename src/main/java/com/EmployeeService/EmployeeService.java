@@ -6,26 +6,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.EmployeeDao.EmployeeDao;
-import com.EmployeeEntity.EmployeeEntity;
+import com.EmployeeEntity.EmployeeDTO;
 
 @Service
 
 public class EmployeeService {
 @Autowired
-EmployeeDao ed;
-public String post(List<EmployeeEntity>emp) {
-	return ed.post(emp);
+EmployeeDao employeeDao;
+public String post(List<EmployeeDTO>emp) { 
+	return employeeDao.post(emp);
 }
-public List <EmployeeEntity>get() {
-	return ed.get();
+public List <EmployeeDTO>get() {
+	return employeeDao.get();
 }
-public String update(int a,EmployeeEntity emp) {
-	return ed.update(a,emp);
+public String update(int a,EmployeeDTO emp) {
+	return employeeDao.update(a,emp);
 }
-public EmployeeEntity view(int a) {
-	return ed.view(a);
+public EmployeeDTO view(int a) {
+	return employeeDao.view(a);
 }
 public String delete(int a) {
-	return ed.delete(a);
+	return employeeDao.delete(a);
 }
 }

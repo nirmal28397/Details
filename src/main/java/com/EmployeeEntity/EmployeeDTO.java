@@ -19,7 +19,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 
-public class EmployeeEntity {
+public class EmployeeDTO {
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
 private Integer id;
